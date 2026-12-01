@@ -7,6 +7,39 @@
 >
 > A website built with this skill: pick landmarks, a size and two inks, then generate your postcard in ChatGPT. Take it for a spin before you read the fine print below.
 
+## Update · Dec 1, 2026: eight postcards before lunch
+
+One morning, one batch, eight US cities and their campuses. Every card uses the same two inks, charcoal and gold, and this time the prompt dropped most of the lettering: no landmark labels, just the city and state. Fewer words, more postcard (and fewer chances for a typo).
+
+<p align="center">
+  <a href="gallery/2026-12-01/new-york.png"><img src="gallery/web/2026-12-01/new-york.jpg" width="24%" alt="New York, NY postcard"></a>
+  <a href="gallery/2026-12-01/gainesville.png"><img src="gallery/web/2026-12-01/gainesville.jpg" width="24%" alt="Gainesville, FL postcard"></a>
+  <a href="gallery/2026-12-01/chapel-hill.png"><img src="gallery/web/2026-12-01/chapel-hill.jpg" width="24%" alt="Chapel Hill, NC postcard"></a>
+  <a href="gallery/2026-12-01/berkeley.png"><img src="gallery/web/2026-12-01/berkeley.jpg" width="24%" alt="Berkeley, CA postcard"></a>
+</p>
+<p align="center">
+  <a href="gallery/2026-12-01/atlanta.png"><img src="gallery/web/2026-12-01/atlanta.jpg" width="24%" alt="Atlanta, GA postcard"></a>
+  <a href="gallery/2026-12-01/ann-arbor.png"><img src="gallery/web/2026-12-01/ann-arbor.jpg" width="24%" alt="Ann Arbor, MI postcard"></a>
+  <a href="gallery/2026-12-01/tucson.png"><img src="gallery/web/2026-12-01/tucson.jpg" width="24%" alt="Tucson, AZ postcard"></a>
+  <a href="gallery/2026-12-01/seattle.png"><img src="gallery/web/2026-12-01/seattle.jpg" width="24%" alt="Seattle, WA postcard"></a>
+</p>
+<p align="center"><sub>New York, NY · Gainesville, FL · Chapel Hill, NC · Berkeley, CA · Atlanta, GA · Ann Arbor, MI · Tucson, AZ · Seattle, WA. Click for full size.</sub></p>
+
+What `ink_check.py` thinks of the batch (`make check-postcards`):
+
+- **8 of 8 pass.** Seven cards have zero third-ink suspects.
+- **Seattle blushed.** The cherry blossoms came out pink. It's only 0.2 % of the canvas, but it's the first thing your eye finds.
+
+  <img src="docs/img/seattle-blossoms.jpg" width="92%" alt="Seattle cherry blossoms next to the stray map; pink petals flagged in magenta">
+
+- **One palette, eight golds.** Every card was asked for the same gold; the model delivered a gold gradient. New York and Tucson end up about ΔE 16 apart, so pick one gold and snap all eight before you print them as a set.
+
+  <img src="docs/img/eight-golds.png" width="92%" alt="Eight gold swatches measured from the eight postcards, from #B69343 to #DFBF66">
+
+---
+
+## What this is
+
 An AI-assistant skill for making original, hand-drawn-looking souvenir posters of cities and college towns. It makes the assistant do the boring parts first: research the landmarks, agree on two inks, lay out the page. Only then does the image model get to be creative, and only where creativity is welcome.
 
 Tuned over several rounds of tests in College Station, Moscow (the Idaho one), Yantai and Ulsan.
@@ -36,7 +69,7 @@ Tuned over several rounds of tests in College Station, Moscow (the Idaho one), Y
 ├── examples/
 │   ├── moscow-idaho.yaml         # an approved state that compiles
 │   └── college-station-v3.1.yaml # a state that gets refused (clone alert)
-├── gallery/                      # full-size test posters (+ web/ previews)
+├── gallery/                      # full-size posters; 2026-12-01/ is the postcard batch (+ web/ previews)
 ├── docs/history/                 # SKILL v1 and v2, for archaeologists
 ├── Makefile
 └── requirements.txt
@@ -133,7 +166,7 @@ That exact twin-backpack-student problem showed up in the College Station test a
 
 ## Why do the American posters look better? (For now.)
 
-So far, US college towns come out cleaner than cities elsewhere. With four tests, that is a vibe, not a finding (n = 4; any statistician reading this has already left). Our best guesses:
+So far, US college towns come out cleaner than cities elsewhere. With twelve posters, ten of them American, that is a vibe, not a finding (n = 12 and badly unbalanced; any statistician reading this has already left). Our best guesses:
 
 1. **The model has seen more of them.** US campus towns are photographed, described and blogged about in English constantly. Landmarks in a Chinese or Korean port city are less familiar to the model, so more of them are "grade C" (see SKILL.md), and grade C means more invented details.
 2. **26 capital letters are easier than Chinese characters or Hangul.** Latin labels in the US posters are spelled right, even the signage that sneaked onto buildings. CJK and Hangul titles held up, but small text is where things break:
