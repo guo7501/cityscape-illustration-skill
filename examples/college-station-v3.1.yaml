@@ -1,0 +1,64 @@
+# Example design state: College Station, Texas, as it stood BEFORE v3.2.
+# The roster has the same backpack student twice, which is exactly the problem that
+# made v3.2 ban repeated figure templates. compile_prompt.py should refuse this file.
+# Descriptors were written from the test render; re-verify before reuse.
+state:
+  stage: 5
+  mode: express
+  brief:
+    place: College Station, Texas
+    scope: campus_plus_city
+    use: poster
+    commercial: false
+    substrate: white paper
+    print_method: digital
+    max_inks: 2
+    route: connected_tool
+    generator: your image model here
+  landmarks:
+    - {id: L01, name: Academic Building, role: hero, familiarity: B, status: confirmed,
+       descriptor: "neoclassical hall with central dome and columned portico", position: upper center}
+    - {id: L02, name: Kyle Field, role: hero, familiarity: B, status: confirmed,
+       descriptor: "large stadium with tiered upper stands and flagpoles", position: lower center}
+    - {id: L03, name: Century Tree, role: supporting, familiarity: C, status: confirmed,
+       descriptor: "wide live oak with low sweeping branches", position: top left}
+    - {id: L04, name: Albritton Bell Tower, role: supporting, familiarity: C, status: confirmed,
+       descriptor: "tall slender square bell tower", position: top right}
+    - {id: L05, name: Bush Library, role: supporting, familiarity: B, status: confirmed,
+       descriptor: "low pale presidential library with flags", position: bottom center}
+    - {id: L06, name: Aggie Park, role: supporting, familiarity: C, status: confirmed,
+       descriptor: "pond with arched footbridge and gazebo", position: middle right}
+    - {id: L07, name: Historic Northgate, role: supporting, familiarity: C, status: confirmed,
+       descriptor: "row of brick storefronts with awnings", position: middle left}
+  motifs:
+    - {id: M01, name: football}
+    - {id: M02, name: pennant}
+    - {id: M03, name: coffee cup and books}
+  people:
+    unique_figures: true
+    roster:
+      - {id: P1, activity: student with backpack, pose: walking right, zone: top}
+      - {id: P2, activity: seated reader, pose: sitting on grass, zone: left}
+      - {id: P3, activity: cyclist, pose: riding right, zone: right}
+      - {id: P4, activity: student with backpack, pose: walking right, zone: bottom left}
+  canvas: {format: C, ratio: "2:3", orientation: portrait, target_px: 2000 x 3000,
+           background: "white #FFFFFF", safe_margin: 5%}
+  palette:
+    primary: {name: deep maroon, hex: "#500000"}
+    secondary: {name: vintage gold, hex: "#B58B42"}
+    ink_count: 2
+    ink_ratio: [80, 20]
+  composition:
+    layout: modular_mosaic
+    density: 80
+    fillers: [oak leaves, wildflowers, squirrel, birds, dog]
+  lettering:
+    method: in_model
+    language: English
+    title: COLLEGE STATION
+    subtitle: TEXAS
+    labels: [ACADEMIC BUILDING, KYLE FIELD, CENTURY TREE, ALBRITTON BELL TOWER, BUSH LIBRARY,
+             AGGIE PARK, HISTORIC NORTHGATE]
+  ip_checks:
+    - {item: "University names, nicknames and slogans on merchandise", confirmed_by_user: false}
+  approvals: {brief: true, landmarks: true, canvas: true, palette: true, composition: true, final_prompt: true}
