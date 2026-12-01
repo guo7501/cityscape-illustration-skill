@@ -3,9 +3,9 @@
 **Two inks. Real landmarks. No clones.**
 
 > [!TIP]
-> **Try the live site → [Cityscape Illustration website](REPLACE_WITH_PUBLIC_SITE_URL)**
+> **Try the live site → [City Postcard Studio](https://city-postcard-studio.guo7501.chatgpt.site/)**
 >
-> A website built with this skill. Take it for a spin before you read the fine print below.
+> A website built with this skill: pick landmarks, a size and two inks, then generate your postcard in ChatGPT. Take it for a spin before you read the fine print below.
 
 An AI-assistant skill for making original, hand-drawn-looking souvenir posters of cities and college towns. It makes the assistant do the boring parts first: research the landmarks, agree on two inks, lay out the page. Only then does the image model get to be creative, and only where creativity is welcome.
 
