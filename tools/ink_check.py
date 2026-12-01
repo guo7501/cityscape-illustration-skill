@@ -29,7 +29,7 @@ Examples
       --bg FFFFFF --ink 303030 --ink B3A369 --stray-map out/moscow_stray.png
 
   # Palette unknown? Let the script guess (treat the result as an estimate):
-  python tools/ink_check.py gallery/ulsan.png --auto
+  python tools/ink_check.py my-poster.png --auto
 
 Exit code is 1 when third-ink suspects exceed --max-stray (default 2 %), so it
 can sit in CI and complain on your behalf. This measures a raster file; it is

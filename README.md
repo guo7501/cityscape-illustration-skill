@@ -2,6 +2,11 @@
 
 **Two inks. Real landmarks. No clones.**
 
+> [!TIP]
+> **Try the live site → [Cityscape Illustration website](REPLACE_WITH_PUBLIC_SITE_URL)**
+>
+> A website built with this skill. Take it for a spin before you read the fine print below.
+
 An AI-assistant skill for making original, hand-drawn-looking souvenir posters of cities and college towns. It makes the assistant do the boring parts first: research the landmarks, agree on two inks, lay out the page. Only then does the image model get to be creative, and only where creativity is welcome.
 
 Tuned over several rounds of tests in College Station, Moscow (the Idaho one), Yantai and Ulsan.
@@ -15,6 +20,8 @@ Tuned over several rounds of tests in College Station, Moscow (the Idaho one), Y
   <a href="gallery/ulsan.png"><img src="gallery/web/ulsan.jpg" width="48%" alt="Ulsan poster in blue and red"></a>
 </p>
 <p align="center"><sub>College Station, TX · Moscow, ID · Yantai, China · Ulsan, South Korea. Click for full size.</sub></p>
+
+**Why do Yantai and Ulsan wear the same colors?** On purpose, not copy-paste. Both are seaside cities with traditional East Asian temples and pavilions, so they share one palette: coastal blue `#315E78` for the sea and the linework, and brick red `#AD493D` for the red-painted columns and accents of the old buildings, all on vintage cream `#F8F0DF`. Same outfit, different party.
 
 ---
 
@@ -81,12 +88,13 @@ Image models agree to "two inks only" the way cats agree to stay off the table. 
 | third-ink suspect | a different hue, or black when no black was approved | **not fine** |
 
 ```text
-$ python tools/ink_check.py gallery/ulsan.png --auto --stray-map out/ulsan_stray.png
-Guessed palette (estimate): bg #FDF4E3 | inks #165A75, #BF3A25
-  third-ink suspects         3.9 %
+$ python tools/ink_check.py gallery/ulsan.png --bg F8F0DF --ink 315E78 --ink AD493D --stray-map out/ulsan_stray.png
+  third-ink suspects         3.4 %
   ratio  target 80:20  ->  measured 75:25
-  verdict: FIX - 3.9 % third-ink suspects. Someone smuggled in another colour.
+  verdict: FIX - 3.4 % third-ink suspects. Someone smuggled in another colour.
 ```
+
+Don't know a poster's palette? Add `--auto` and the script will guess it.
 
 <p align="center"><img src="docs/img/ink-check-ulsan.jpg" width="92%" alt="Ulsan crop next to its stray map"></p>
 <p align="center"><sub>Left: Ulsan. Right: stray map. <b>Magenta</b> = third-ink suspects (here, near-black outlines that crept in); <b>orange</b> = shade drift.</sub></p>
@@ -98,13 +106,13 @@ Guessed palette (estimate): bg #FDF4E3 | inks #165A75, #BF3A25
 | College Station | `#500000` / `#B58B42` | 73:27 | `#760914` (14.6) / `#C68A25` (16.0) | 0.0 % | PASS |
 | Moscow, ID | `#303030` / `#B3A369` | 61:39 | `#2A2828` (3.6) / `#B79848` (14.3) | 0.0 % | PASS |
 | Yantai | `#315E78` / `#AD493D` | 72:28 | `#175876` (4.8) / `#C84835` (14.9) | 1.8 % | PASS, barely |
-| Ulsan | guessed `#165A75` / `#BF3A25` | 75:25 | n/a (palette was guessed) | 3.9 % | FIX |
+| Ulsan | `#315E78` / `#AD493D` (shared with Yantai) | 75:25 | `#084967` (9.6) / `#C83926` (22.4) | 3.4 % | FIX |
 
 What we learned:
 
 - **Every model loves the accent.** None of the four hit 80:20; the secondary ink always got more than it was asked for.
-- **Hex codes are suggestions.** In all three posters with a known palette, the accent came out brighter and more saturated (ΔE ≈ 14–16, clearly visible), and College Station's maroon did too. Snap colors before printing: `--snap out.png`.
-- **Blue palettes grow black outlines.** Yantai and Ulsan both picked up near-black linework that nobody approved.
+- **Hex codes are suggestions.** In every poster the accent came out brighter and more saturated than its hex (ΔE ≈ 14–22, clearly visible); Ulsan's red was the worst offender, and College Station's maroon drifted too. Snap colors before printing: `--snap out.png`.
+- **Blue palettes grow black outlines.** Yantai and Ulsan both picked up near-black linework that nobody approved. Same palette, same instructions, and Ulsan still got almost twice as much.
 
 <p align="center"><img src="docs/img/ink-check-college-station.jpg" width="80%" alt="College Station title next to its stray map"></p>
 <p align="center"><sub>College Station's title: same maroon family, but brighter than <code>#500000</code> (orange = drift). Two inks to the eye, three or four to a screen printer.</sub></p>
@@ -136,7 +144,7 @@ So far, US college towns come out cleaner than cities elsewhere. With four tests
 3. **The genre is American.** Maroon-and-gold college souvenir art is a well-worn visual tradition, so the model already speaks the language.
 4. **Campuses are compact; coastlines aren't.** A campus is a tight cluster of iconic buildings. Capes, islands, mountains and national gardens are harder to turn into flat front-facing icons.
 
-The ink checker leans the same way: 0.0 % third-ink suspects for both US posters versus 1.8 % (Yantai) and 3.9 % (Ulsan). In fairness, Moscow's primary ink is charcoal, so any rogue black line simply counts as charcoal. Not a fair fight.
+The ink checker leans the same way: 0.0 % third-ink suspects for both US posters versus 1.8 % (Yantai) and 3.4 % (Ulsan). In fairness, Moscow's primary ink is charcoal, so any rogue black line simply counts as charcoal. Not a fair fight.
 
 **Non-US tests and pull requests are very welcome.** That's how this paragraph gets shorter.
 
